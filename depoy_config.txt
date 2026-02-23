@@ -1,0 +1,21 @@
+cd /var/lib/jenkins/workspace/SberBot/DeployBotPipline
+
+docker cp cds_sber_bot:/app/cds_chart.db cds_chart_copy.db 
+
+docker save -o sber_bot.tar my_bot
+
+mv cds_chart_copy.db cds_chart.db
+
+docker stop cds_sber_bot
+
+docker build -t my_bot . 
+
+docker rm cds_sber_bot
+
+docker run -d --name cds_sber_bot my_bot
+
+docker cp cds_chart.db cds_sber_bot:/app/cds_chart.db
+
+docker start cds_sber_bot
+
+

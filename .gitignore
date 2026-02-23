@@ -1,0 +1,14 @@
+__pycache__
+/__pycache__
+cds_chart.db
+/handlers/__pycache__
+/keyboards/__pycache__
+/FSM/__pycache__
+/filters/__pycache__
+*.tar
+*.db
+*.pyc
+/venv
+/tests
+/media/График_ЦДС.xlsm
+.env
