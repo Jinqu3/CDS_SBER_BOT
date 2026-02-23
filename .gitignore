@@ -12,3 +12,4 @@ cds_chart.db
 /tests
 /media/График_ЦДС.xlsm
 .env
+*.db
