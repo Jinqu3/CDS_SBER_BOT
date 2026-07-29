@@ -53,13 +53,13 @@ async def check_photo(message: types.Message):
 @change_chart_photo_router.message(Chart.add_photo,IsAdminFilter(),F.photo)
 async def download_photo(message: types.Message,state: FSMContext):
     """
-    Сохраняет фото в /media
+    Сохраняет фото в /static
     """
     await message.delete()
     await message.answer("Добавил фото",reply_markup=get_admin_keyboard())
     await bot.download(
         message.photo[-1],
-        destination=f"media/month_{datetime.datetime.now().month}.jpg"
+        destination=f"static/month_{datetime.datetime.now().month}.jpg"
     )
     await state.clear()
 

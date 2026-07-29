@@ -53,14 +53,14 @@ async def start_message(message: types.Message,state: FSMContext):
 async def get_calendar(message:types.Message):
     date = datetime.datetime.today()
     await message.answer("График ЦДС",reply_markup=get_change_chart_keyboard())
-    if os.path.exists(f"media/month_{str(date.month)}.jpg"):
-        image = FSInputFile(f"media/month_{str(date.month)}.jpg")
+    if os.path.exists(f"static/month_{str(date.month)}.jpg"):
+        image = FSInputFile(f"static/month_{str(date.month)}.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()
         )
     else:
-        image = FSInputFile("media/chart_not_found.jpg")
+        image = FSInputFile("static/chart_not_found.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()

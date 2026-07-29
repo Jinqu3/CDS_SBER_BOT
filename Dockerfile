@@ -1,29 +1,27 @@
-FROM python:3.12-slim-bookworm
+FROM python:3.12.3-slim-bookworm
 
 WORKDIR /app
 
-# Установка необходимых системных зависимостей
-RUN apt-get update && apt-get install -y \
+ENV PYTHONUNBUFFERED=1 \
+    PYTHONDONTWRITEBYTECODE=1
+
+# Системные зависимости
+RUN apt-get update && apt-get install -y --no-install-recommends \
     gcc \
-    python3-dev \
     && rm -rf /var/lib/apt/lists/*
 
-# Установка Poetry
-ENV POETRY_VERSION=1.8.2
-RUN pip install --no-cache-dir poetry==${POETRY_VERSION}
+# Poetry
+RUN pip install --no-cache-dir poetry
 
-# Копируем файлы зависимостей
-COPY crs/pyproject.toml poetry.lock ./
+# Сначала копируем файлы зависимостей (для кэширования слоя)
+COPY pyproject.toml poetry.lock ./
 
-# Устанавливаем зависимости через Poetry
-RUN poetry config virtualenvs.create false && \
-    poetry install --no-interaction --no-ansi --only main
+# Устанавливаем зависимости
+RUN poetry config virtualenvs.create false \
+    && poetry install --no-interaction --no-ansi --only main \
+    && rm -rf /root/.cache/poetry
 
-# Копируем исходный код
-COPY crs .
+# Копируем код
+COPY . .
 
-# Указываем переменные окружения
-# ENV BOT_TOKEN=your_token_here
-
-# Команда запуска (замените main.py на ваш основной файл)
-CMD ["python", "main.py"]
+CMD ["python3", "main.py"]

@@ -1,2 +1,16 @@
 services:
-  
+  app:
+    build: ./bot
+    container_name: cds_sber_bot_app
+    restart: unless-stopped
+    volumes:
+      - ./bot:/app
+      - ./databases:/app/databases:rw
+      - ./static:/app/static:rw
+    env_file:
+      - .env
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"

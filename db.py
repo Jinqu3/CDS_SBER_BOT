@@ -1,12 +1,17 @@
 import sqlite3
 import datetime
+import os
 
 async def db_start()->None:
     global db,cur
 
-    db = sqlite3.connect('cds_chart.db')
+    os.makedirs("databases", exist_ok=True)
+    db = sqlite3.connect("databases/cds_chart.db")
     cur = db.cursor()
 
+    cur.execute("PRAGMA journal_mode=WAL;")
+    cur.execute("PRAGMA busy_timeout=5000;")
+    
     if db:
         print('Подключение к базе данных...')
         print('База данных подключена')
@@ -445,8 +450,8 @@ async def get_moderators_id():
     return cur.execute("SELECT user_id FROM profile WHERE grant = 1").fetchall()
 
 #Получить список сотрудников
-async def get_employeers():
-    employeers = cur.execute("SELECT user_id ,name  || ' ' || surname as name FROM profile WHERE grant = 0").fetchall()
+async def get_employeers_without_anna_and_sasha():
+    employeers = cur.execute("SELECT user_id ,name  || ' ' || surname as name FROM profile WHERE surname not LIKE '%Комарова%' or surname not LIKE '%Израйлев%' or surname not LIKE '%админ%' ").fetchall()
     return employeers
 
 #Получить id сотрудников

@@ -10,6 +10,7 @@ cds_chart.db
 *.pyc
 /venv
 /tests
-/media/График_ЦДС.xlsm
+/static/График_ЦДС.xlsm
 .env
 *.db
+.idea

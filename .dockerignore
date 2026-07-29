@@ -1,0 +1,14 @@
+__pycache__
+*.pyc
+*.pyo
+.env
+.git
+.gitignore
+databases/
+static/
+*.db
+*.db-wal
+*.db-shm
+.venv
+venv
+*.md

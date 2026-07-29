@@ -17,6 +17,8 @@ async def start_message(message: types.Message):
     await message.delete()
     await message.answer(text="Добро пожаловать!",reply_markup=get_guest_keyboard())
 
+
+
 #Функция возвращения к главному меню
 @guest_router.message(IsGuestFilter(),F.text == "Назад")
 async def back(message:types.Message):
@@ -26,14 +28,14 @@ async def back(message:types.Message):
 @guest_router.message(IsGuestFilter(),F.text == "График ЦДС")
 async def view_chart_all(message:types.Message):
     date = datetime.datetime.today()
-    if os.path.exists(f"media/month_{str(date.month)}.jpg"):
-        image = FSInputFile(f"media/month_{str(date.month)}.jpg")
+    if os.path.exists(f"static/month_{str(date.month)}.jpg"):
+        image = FSInputFile(f"static/month_{str(date.month)}.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()
         )
     else:
-        image = FSInputFile("media/chart_not_found.jpg")
+        image = FSInputFile("static/chart_not_found.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()

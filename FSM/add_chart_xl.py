@@ -49,7 +49,7 @@ async def choose_month_to_add_chart(callback: types.CallbackQuery,callback_data 
 @chart_xl_router.message(ChartXl.add_chart,IsAdminFilter(),F.document)
 async def add_chart_xl(message: types.Message,state: FSMContext):
     data = await state.get_data()
-    path = r"media/График_ЦДС.xlsm"
+    path = r"static/График_ЦДС.xlsm"
 
     await delete_chart_month(data['month'])
 
@@ -64,7 +64,7 @@ async def add_chart_xl(message: types.Message,state: FSMContext):
     # Стартовые позиции 
     row = 4
     column = 6
-    count_employeers = len(await get_employeers())+1
+    count_employeers = len(await get_employeers_without_anna_and_sasha())
     
 
     days_this_month = calendar.monthrange(int(data['year']),int(data['month']))[1]
@@ -90,7 +90,10 @@ async def add_chart_xl(message: types.Message,state: FSMContext):
                     await add_chart_employee(sheet_obj.cell(row=i,column=1).value,month=data['month'],year=data['year'],day=sheet_obj.cell(row=3,column=j).value,time='8Ден')
                 else:
                     print(f"Неполучилось распарсить клетку: {cell} ")
-            await message.answer(f"График сотрудника {sheet_obj.cell(row=i, column=2).value} добавлен ✅")
+            await bot.send_message(
+                chat_id=sheet_obj.cell(row=i, column=1).value,
+                text="Тебе добавили график :)"
+            )
         await message.answer("График успешно добавлен")
     except Exception as e:
         await message.answer(f"Произошла ошибка: {e}")

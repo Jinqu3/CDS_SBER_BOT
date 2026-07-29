@@ -25,6 +25,9 @@ async def empty_button_reply(callback: types.CallbackQuery):
 async def get_my_id(message:types.Message):
     await message.reply(f"Твой id: <code>{message.from_user.id}</code>")
 
+@common_router.message(Command("help"))
+async def help_command(message:types.Message):
+    await message.answer("Да поможет тебе бог!")
 
 #Функция, которая выводит сотрудников, у которых можно посмотреть график
 @common_router.message(F.text == "График сотрудников")
@@ -163,15 +166,15 @@ async def chart_today(message: types.Message):
 
 @common_router.callback_query(SwitchMonthOnCalendar.filter())
 async def switch_month_on_calendar(callback: types.CallbackQuery, callback_data: SwitchMonthOnCalendar):
-    if os.path.exists(f"media/month_{str(callback_data.month)}.jpg"):
-        image = FSInputFile(f"media/month_{str(callback_data.month)}.jpg")
+    if os.path.exists(f"static/month_{str(callback_data.month)}.jpg"):
+        image = FSInputFile(f"static/month_{str(callback_data.month)}.jpg")
         await callback.message.edit_media(
             media=InputMediaPhoto(media=image),
             reply_markup=get_calendar_keyboard(month=callback_data.month, year=callback_data.year).as_markup()
         )
     else:
         await callback.message.edit_media(
-            media=InputMediaPhoto(media=FSInputFile("media/chart_not_found.jpg")),
+            media=InputMediaPhoto(media=FSInputFile("static/chart_not_found.jpg")),
             reply_markup=get_calendar_keyboard(month=str(callback_data.month), year=str(callback_data.year)).as_markup()
         )
     
@@ -183,14 +186,14 @@ async def get_calendar(message:types.Message):
     Функция вывода календаря для просмотра дежурств в определённый день
     """
     date = datetime.datetime.today()
-    if os.path.exists(f"media/month_{str(date.month)}.jpg"):
-        image = FSInputFile(f"media/month_{str(date.month)}.jpg")
+    if os.path.exists(f"static/month_{str(date.month)}.jpg"):
+        image = FSInputFile(f"static/month_{str(date.month)}.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()
         )
     else:
-        image = FSInputFile("media/chart_not_found.jpg")
+        image = FSInputFile("static/chart_not_found.jpg")
         await message.answer_photo(
             image,
             reply_markup=get_calendar_keyboard(month=date.month,year=date.year).as_markup()
@@ -200,8 +203,7 @@ async def get_calendar(message:types.Message):
 #Функция возврата к календарю
 @common_router.callback_query(GetCalendarBackFilter.filter())
 async def get_back_calendar(callback:types.CallbackQuery,callback_data: GetCalendarBackFilter):
-    if os.path.exists(f"media/month_{str(datetime.datetime.now().month)}.jpg"):
-        image = FSInputFile(f"media/month_{str(datetime.datetime.now().month)}.jpg")
+    if os.path.exists(f"static/month_{str(datetime.datetime.now().month)}.jpg"):
         await callback.message.edit_caption(
             reply_markup=get_calendar_keyboard(month=callback_data.month,year=callback_data.year).as_markup()
         )
