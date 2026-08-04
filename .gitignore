@@ -14,3 +14,4 @@ cds_chart.db
 .env
 *.db
 .idea
+README.md
