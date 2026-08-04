@@ -25,10 +25,6 @@ async def empty_button_reply(callback: types.CallbackQuery):
 async def get_my_id(message:types.Message):
     await message.reply(f"Твой id: <code>{message.from_user.id}</code>")
 
-@common_router.message(Command("help"))
-async def help_command(message:types.Message):
-    await message.answer("Да поможет тебе бог!")
-
 #Функция, которая выводит сотрудников, у которых можно посмотреть график
 @common_router.message(F.text == "График сотрудников")
 async def chart_clients(message:types.Message):
@@ -80,7 +76,7 @@ async def go_next_month_my_chart(callback:types.CallbackQuery,callback_data: Swi
 
 #Функция вывода списка сотрудников, дежурящих сейчас
 @common_router.message(F.text == "Дежурные сейчас")
-@common_router.message(Command("Дежурные"))
+@common_router.message(Command("on_duty"))
 async def chart_today(message: types.Message):
     # Всегда МСК время
     msk_tz = ZoneInfo("Europe/Moscow")
@@ -180,7 +176,7 @@ async def switch_month_on_calendar(callback: types.CallbackQuery, callback_data:
     
 
 @common_router.message(F.text == "График ЦДС")
-@common_router.message(Command("График"))
+@common_router.message(Command("schedule"))
 async def get_calendar(message:types.Message):
     """
     Функция вывода календаря для просмотра дежурств в определённый день
