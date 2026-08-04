@@ -149,12 +149,13 @@ async def chart_today(message: types.Message):
             next_team = await get_chart_day_vladivostok()
 
         for i in current_team:
-            text += f"• {i[0]} в {emo[i[1]]}\n"
+            text += f"  • {i[0]} {emo[i[1]]}\n"
 
         if next_team:
             text += "\n🔄 Сменщики (день):\n"
             for i in next_team:
-                text += f"• {i[0]} в {emo[i[1]]}\n"
+                text += f"  • {i[0]} {emo[i[1]]}\n"
+
 
     text += "\n\n📅 График МСК:\nСамара: 6-18-6\nВладивосток: 2-14-2"
 
@@ -224,26 +225,26 @@ async def get_list_of_people_who_on_duty(callback:types.CallbackQuery,callback_d
 
     text = f"{datetime.datetime(year=int(year),month=int(month),day=int(day)).strftime("%d.%m.%Y")}\n\n"
     if samara_day or samara_night:
-        text += "Дежурят в Самаре:\n"
+        text += "🟢Дежурят в Самаре:\n"
         for i in samara_day:
-            text += f"{i[1]} в {emo[i[2]]}\n"
+            text += f"  • {i[1]} {emo[i[2]]}\n"
 
         if samara_night:
-            text += "\nСменщики:\n"
+            text += "\n🔄 Сменщики:\n"
             for i in samara_night:
-                text += f"{i[1]} в {emo[i[2]]}\n"
+                text += f"  • {i[1]} {emo[i[2]]}\n"
     else:
         text += "В Самаре никто не дежурит..🫠\n\n"
 
     if vladivostok_day or vladivostok_night:
-        text += "\nДежурят во Владивостоке:\n"
+        text += "\n🟢Дежурят во Владивостоке:\n"
         for i in vladivostok_day:
-            text += f"{i[1]} в {emo[i[2]]}\n"
+            text += f"  • {i[1]} {emo[i[2]]}\n"
 
         if vladivostok_night:
-            text += "\nСменщики:\n"
+            text += "\n🔄 Сменщики:\n"
             for i in vladivostok_night:
-                text += f"{i[1]} в {emo[i[2]]}\n"
+                text += f"  • {i[1]} {emo[i[2]]}\n"
     else:
         text += "В Владивостоке никто не дежурит..🫠\n\n"
 
@@ -267,26 +268,26 @@ async def switch_day_on_calendar(callback: types.CallbackQuery,callback_data: Sw
 
     text = f"{datetime.datetime(year=int(year),month=int(month),day=int(day)).strftime("%d.%m.%Y")}\n\n"
     if samara_day or samara_night:
-        text += "Дежурят в Самаре:\n"
+        text += "🟢 Дежурят в Самаре:\n"
         for i in samara_day:
-            text += f"{i[1]} в {emo[i[2]]}\n"
+            text += f"  • {i[1]} в {emo[i[2]]}\n"
 
         if samara_night:
-            text += "\nСменщики:\n"
+            text += "\n🔄 Сменщики:\n"
             for i in samara_night:
-                text += f"{i[1]} в {emo[i[2]]}\n"
+                text += f"  • {i[1]} в {emo[i[2]]}\n"
     else:
         text += "В Самаре никто не дежурит..🫠\n\n"
 
     if vladivostok_day or vladivostok_night:
-        text += "\nДежурят во Владивостоке:\n"
+        text += "\n🟢 Дежурят во Владивостоке:\n"
         for i in vladivostok_day:
-            text += f"{i[1]} в {emo[i[2]]}\n"
+            text += f"  • {i[1]} в {emo[i[2]]}\n"
 
         if vladivostok_night:
-            text += "\nСменщики:\n"
+            text += "\n🔄 Сменщики:\n"
             for i in vladivostok_night:
-                text += f"{i[1]} в {emo[i[2]]}\n"
+                text += f"  • {i[1]} в {emo[i[2]]}\n"
     else:
         text += "В Владивостоке никто не дежурит..🫠\n\n"
 
